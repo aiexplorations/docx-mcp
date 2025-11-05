@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "docx-mcp": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/Users/rajesh/Github/docx-mcp",
+        "run",
+        "python",
+        "-m",
+        "docx_mcp.server"
+      ],
+      "disabled": false
+    }
+  }
+}

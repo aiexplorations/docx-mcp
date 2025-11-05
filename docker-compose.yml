@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  docx-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: docx-mcp-server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./documents:/app/documents:rw
+      - ./logs:/app/logs:rw
+    environment:
+      DOCX_MCP_PROJECT_DIR: /app/documents
+      DOCX_MCP_LOG_LEVEL: INFO
+      DOCX_MCP_MAX_FILE_SIZE: 52428800
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from docx_mcp.server import health_check; health_check()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  documents:
+    driver: local
